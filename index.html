@@ -1,0 +1,72 @@
+<h1>Catálogo de Filmes e Séries Favoritos</h1>
+<input type="text" placeholder="digite o Título do Filme/Série" id="TítulodoFilmeSérie">
+<input type="text" placeholder="digite o Gênero" id="Gênero">
+<button onclick="cadastrar()">cadastrar</button>
+<button onclick="visualizar()">Visualizar</button>
+<div id="lista"></div>
+
+<script>
+    let _filmes = JSON.parse(localStorage.getItem('filmes')) || []
+
+    function cadastrar () {
+        let TítulodoFilmeSérie = document.getElementById('TítulodoFilmeSérie').value
+        let Gênero = document.getElementById('Gênero').value
+        
+        let filme = {
+            'TítulodoFilmeSérie': TítulodoFilmeSérie,
+            Gênero
+        }
+        
+        let existe = false
+        _filmes.forEach((filme) => {
+            if (TítulodoFilmeSérie === filme.TítulodoFilmeSérie) {
+                existe = true
+            }
+        })
+        
+        if (existe) {
+            alert('filme ja existe')
+        } else {
+            _filmes.push(filme)
+            localStorage.setItem('filmes', JSON.stringify(_filmes))
+        }       
+    }
+
+    function visualizar() {
+        let lista = document.getElementById('lista')
+        lista.innerHTML = ''
+
+        _filmes.forEach((filme, i) => {
+            lista.innerHTML += `Título do Filme/Série: ${filme.TítulodoFilmeSérie} <br>
+                <button onclick="deletar(${i})">
+                    deletar
+                </button>
+                <button onclick="editar(${i})">
+                    editar
+                </button>
+                <br><br>
+            `
+        });
+    }
+
+    function editar(i) {
+        let novoTítulodoFilmeSérie = prompt('digite o novo Título do Filme/Série', _filmes[i].TítulodoFilmeSérie)
+        let novaGênero = prompt('digite a nova Gênero', _filmes[i].Gênero)
+
+        if (novoTítulodoFilmeSérie){
+            _filmes[i].TítulodoFilmeSérie = novoTítulodoFilmeSérie
+            _filmes[i].Gênero = novaGênero
+
+            visualizar()
+            localStorage.setItem('filmes', JSON.stringify(_filmes))
+        }
+    }
+
+    function deletar(i) {
+        alert('deletado com sucesso')
+        _filmes.splice(i, 1)
+        visualizar()
+        localStorage.setItem('filmes', JSON.stringify(_filmes))
+    }
+</script>
+    
